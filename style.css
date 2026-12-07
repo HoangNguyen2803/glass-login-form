@@ -1,0 +1,475 @@
+/* =========================================
+   GLASS LOGIN FORM
+   Giao diện Glassmorphism – Responsive
+   ========================================= */
+
+/* 1. Thiết lập chung */
+:root {
+    color-scheme: dark;
+    --bg: #090e1b;
+    --panel: rgba(19, 28, 49, 0.72);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    --text: #f4f7ff;
+    --muted: #9ba8c2;
+    --accent: #8b9cff;
+    --accent-strong: #a9b5ff;
+    --input-bg: rgba(255, 255, 255, 0.045);
+    --radius-xl: 28px;
+    --radius-md: 13px;
+    --shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 36px 22px 20px;
+    display: grid;
+    place-items: center;
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(87, 105, 220, 0.20), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(44, 181, 190, 0.13), transparent 32%),
+        var(--bg);
+}
+
+/* 2. Bố cục trang */
+.page {
+    width: min(100%, 1000px);
+    margin: auto;
+}
+
+.auth-layout {
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-xl);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+/* 3. Bảng giới thiệu */
+.intro-panel {
+    position: relative;
+    isolation: isolate;
+    min-height: 590px;
+    padding: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, rgba(111, 126, 255, 0.24), rgba(23, 174, 185, 0.08)),
+        rgba(255, 255, 255, 0.025);
+    border-right: 1px solid var(--panel-border);
+}
+
+.brand {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    width: fit-content;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.brand-light {
+    color: #aebaff;
+    font-weight: 500;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 1;
+    max-width: 390px;
+    margin: 55px 0;
+}
+
+.eyebrow {
+    color: #aebaff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.1px;
+}
+
+.intro-content h1 {
+    margin: 19px 0 17px;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.intro-content h1 span {
+    color: #aebaff;
+}
+
+.intro-content p {
+    max-width: 330px;
+    margin: 0;
+    color: #c0c9dc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.intro-footer {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #b8c3d9;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #71e0bd;
+    box-shadow: 0 0 14px rgba(113, 224, 189, 0.8);
+}
+
+.orb {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orb-one {
+    width: 280px;
+    height: 280px;
+    right: -115px;
+    top: 22%;
+    background: radial-gradient(circle at 35% 35%, rgba(171, 183, 255, 0.24), rgba(111, 126, 255, 0.015) 68%);
+    box-shadow: 0 0 80px rgba(120, 135, 255, 0.12);
+}
+
+.orb-two {
+    width: 170px;
+    height: 170px;
+    right: 15px;
+    bottom: -90px;
+    background: rgba(41, 194, 195, 0.08);
+}
+
+/* 4. Khu vực biểu mẫu */
+.form-panel {
+    align-self: center;
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 65px clamp(30px, 6vw, 76px);
+}
+
+.mobile-brand {
+    display: none;
+    margin-bottom: 25px;
+    color: var(--accent-strong);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.form-heading {
+    margin-bottom: 34px;
+}
+
+.form-heading h2 {
+    margin: 12px 0 8px;
+    font-size: 32px;
+    letter-spacing: -0.8px;
+}
+
+.form-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 5. Ô nhập liệu */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.field-group label,
+.field-label-row label {
+    color: #dce3f3;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.field-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.field-group input {
+    width: 100%;
+    min-height: 49px;
+    padding: 0 15px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-md);
+    outline: none;
+    color: var(--text);
+    background: var(--input-bg);
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.field-group input::placeholder {
+    color: #71809d;
+}
+
+.field-group input:hover {
+    border-color: rgba(174, 186, 255, 0.38);
+}
+
+.field-group input:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.075);
+    box-shadow: 0 0 0 3px rgba(139, 156, 255, 0.13);
+}
+
+/* 6. Tùy chọn ghi nhớ */
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: -3px;
+}
+
+.remember-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12px;
+    user-select: none;
+}
+
+.remember-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.custom-checkbox {
+    width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    transition: 180ms ease;
+}
+
+.remember-option input:checked + .custom-checkbox {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.remember-option input:checked + .custom-checkbox::after {
+    content: "";
+    width: 7px;
+    height: 4px;
+    border-left: 2px solid #10162a;
+    border-bottom: 2px solid #10162a;
+    transform: rotate(-45deg) translateY(-1px);
+}
+
+.remember-option input:focus-visible + .custom-checkbox {
+    outline: 3px solid rgba(139, 156, 255, 0.35);
+    outline-offset: 2px;
+}
+
+/* 7. Liên kết và nút */
+.text-link {
+    color: var(--accent-strong);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color 180ms ease;
+}
+
+.text-link:hover {
+    color: #d1d7ff;
+    text-decoration: underline;
+}
+
+.submit-button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 2px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 0;
+    border-radius: var(--radius-md);
+    color: #10162a;
+    background: linear-gradient(105deg, #aebaff, #8295ff);
+    box-shadow: 0 10px 28px rgba(111, 126, 255, 0.2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 32px rgba(111, 126, 255, 0.3);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+}
+
+.submit-button:focus-visible {
+    outline: 3px solid rgba(174, 186, 255, 0.5);
+    outline-offset: 4px;
+}
+
+.button-arrow {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.register-prompt {
+    margin: 4px 0 0;
+    color: var(--muted);
+    text-align: center;
+    font-size: 12px;
+}
+
+.form-note {
+    margin: 30px 0 0;
+    color: #71809d;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* 8. Chân trang */
+.page-footer {
+    padding: 17px 4px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    color: #78849e;
+    font-size: 10px;
+}
+
+/* 9. Responsive */
+@media (max-width: 760px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .auth-layout {
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .intro-panel {
+        display: none;
+    }
+
+    .form-panel {
+        max-width: 520px;
+        padding: 48px clamp(24px, 8vw, 56px);
+    }
+
+    .mobile-brand {
+        display: block;
+    }
+
+    .form-heading {
+        margin-bottom: 29px;
+    }
+}
+
+@media (max-width: 420px) {
+    body {
+        padding: 14px;
+    }
+
+    .auth-layout {
+        border-radius: 21px;
+    }
+
+    .form-panel {
+        padding: 38px 22px;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* 10. Tôn trọng cài đặt giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
